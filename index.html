@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Management Excellence — Einstiegsquiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1b2a4a;
+    --navy-soft:#243a63;
+    --gold:#b8912f;
+    --gold-light:#d9b866;
+    --bg:#f6f5f1;
+    --card:#ffffff;
+    --ink:#20242c;
+    --muted:#5c6472;
+    --line:#e4e2db;
+    --correct:#1f6b3b;
+    --correct-bg:#e8f3ec;
+    --wrong:#9b2c2c;
+    --wrong-bg:#f6e9e8;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"Open Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  header.top{
+    background:var(--navy);
+    color:#fff;
+    border-bottom:3px solid var(--gold);
+    padding:18px 22px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    flex-wrap:wrap;
+  }
+  header.top .brand h1{
+    font-size:1.18rem;margin:0;letter-spacing:.3px;font-weight:700;
+  }
+  header.top .brand p{
+    margin:2px 0 0;font-size:.82rem;color:var(--gold-light);font-weight:600;letter-spacing:.4px;
+  }
+  .reset-btn{
+    background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);
+    padding:8px 14px;border-radius:9px;font-size:.8rem;cursor:pointer;font-family:inherit;
+    transition:all .15s ease;white-space:nowrap;
+  }
+  .reset-btn:hover{background:rgba(255,255,255,.12);border-color:var(--gold-light);}
+  .progress-wrap{background:#eceae3;height:8px;width:100%;}
+  .progress-bar{background:linear-gradient(90deg,var(--gold),var(--gold-light));height:100%;width:0;transition:width .35s ease;}
+  .progress-label{
+    max-width:760px;margin:0 auto;padding:10px 22px 0;font-size:.76rem;color:var(--muted);
+    display:flex;justify-content:space-between;
+  }
+  main{max-width:760px;margin:0 auto;padding:8px 22px 60px;}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:30px 30px 26px;margin-top:18px;box-shadow:0 1px 2px rgba(20,30,50,.04);
+  }
+  .eyebrow{
+    text-transform:uppercase;letter-spacing:1.4px;font-size:.72rem;font-weight:700;
+    color:var(--gold);margin-bottom:8px;
+  }
+  h2.title{font-size:1.5rem;margin:.1rem 0 .6rem;color:var(--navy);line-height:1.28;font-weight:700;}
+  h3.qtitle{font-size:1.18rem;margin:.1rem 0 1rem;color:var(--navy);font-weight:600;line-height:1.4;}
+  p{margin:0 0 1rem;}
+  .lead{font-size:1.02rem;color:var(--ink);}
+  .muted{color:var(--muted);font-size:.92rem;}
+  details{
+    border:1px solid var(--line);border-radius:10px;padding:0 16px;margin:10px 0;background:#fbfaf7;
+  }
+  details[open]{background:#fff;}
+  summary{
+    cursor:pointer;padding:12px 0;font-weight:600;color:var(--navy-soft);font-size:.94rem;
+    list-style:none;position:relative;padding-right:22px;
+  }
+  summary::-webkit-details-marker{display:none;}
+  summary::after{content:"+";position:absolute;right:2px;top:11px;color:var(--gold);font-weight:700;}
+  details[open] summary::after{content:"–";}
+  details .body{padding:0 0 14px;font-size:.92rem;color:var(--muted);}
+  .opts{list-style:none;margin:0;padding:0;}
+  .opt{
+    border:1px solid var(--line);border-radius:11px;padding:13px 16px;margin:9px 0;cursor:pointer;
+    display:flex;gap:12px;align-items:flex-start;transition:border-color .15s ease,background .15s ease;
+    font-size:.98rem;background:#fff;
+  }
+  .opt:hover{border-color:var(--gold-light);background:#fdfcf9;}
+  .opt .mark{
+    flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:var(--muted);
+  }
+  .opt.correct{border-color:var(--correct);background:var(--correct-bg);}
+  .opt.correct .mark{border-color:var(--correct);background:var(--correct);color:#fff;}
+  .opt.wrong{border-color:var(--wrong);background:var(--wrong-bg);}
+  .opt.wrong .mark{border-color:var(--wrong);background:var(--wrong);color:#fff;}
+  .opt.locked{cursor:default;}
+  .opt.dim{opacity:.62;}
+  .feedback{
+    margin-top:14px;border-radius:11px;padding:14px 16px;font-size:.92rem;display:none;border:1px solid var(--line);
+  }
+  .feedback.show{display:block;}
+  .feedback.ok{background:var(--correct-bg);border-color:#bcdcc6;}
+  .feedback.no{background:var(--wrong-bg);border-color:#e6c9c6;}
+  .feedback strong{color:var(--navy);}
+  .nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px;}
+  .btn{
+    font-family:inherit;font-size:.94rem;font-weight:600;padding:12px 24px;border-radius:10px;cursor:pointer;
+    border:1px solid var(--navy);transition:all .15s ease;
+  }
+  .btn.primary{background:var(--navy);color:#fff;}
+  .btn.primary:hover{background:var(--navy-soft);}
+  .btn.ghost{background:transparent;color:var(--navy);border-color:var(--line);}
+  .btn.ghost:hover{border-color:var(--navy);}
+  .btn:disabled{opacity:.4;cursor:not-allowed;}
+  .blocklist{list-style:none;padding:0;margin:14px 0 0;}
+  .blocklist li{padding:11px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:baseline;}
+  .blocklist li:last-child{border-bottom:none;}
+  .blocklist .num{color:var(--gold);font-weight:700;flex:0 0 26px;}
+  .score-big{font-size:2.6rem;font-weight:700;color:var(--navy);text-align:center;margin:6px 0 2px;}
+  .score-sub{text-align:center;color:var(--muted);margin-bottom:18px;}
+  .keypoints{margin:0;padding-left:20px;}
+  .keypoints li{margin-bottom:9px;}
+  footer.bot{
+    border-top:1px solid var(--line);background:#efece4;color:var(--muted);
+    text-align:center;font-size:.78rem;padding:16px 22px;
+  }
+  footer.bot .freset{margin-top:8px;}
+  footer.bot button{
+    background:none;border:none;color:var(--navy-soft);text-decoration:underline;cursor:pointer;font-size:.78rem;font-family:inherit;
+  }
+  @media (max-width:560px){
+    .card{padding:22px 18px;}
+    h2.title{font-size:1.28rem;}
+    header.top .brand h1{font-size:1.02rem;}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>Business Management Excellence</h1>
+    <p>Einstiegsquiz</p>
+  </div>
+  <button class="reset-btn" id="resetTop">Zurücksetzen</button>
+</header>
+<div class="progress-wrap"><div class="progress-bar" id="bar"></div></div>
+<div class="progress-label"><span id="plabel">Start</span><span id="pscore"></span></div>
+
+<main id="app"></main>
+
+<footer class="bot">
+  Business Management Master Class · Säule I — Business Management Excellence
+  <div class="freset"><button id="resetBot">Fortschritt zurücksetzen</button></div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var DATA = {
+    blocks: [
+      {
+        id: 1,
+        title: "Management und Leadership",
+        lesson: {
+          eyebrow: "Block 1",
+          heading: "Management und Leadership",
+          paras: [
+            "Führung wird in der populären Literatur oft als eigenes Feld neben dem Management dargestellt. Sachlich betrachtet ist Führung ein Bestandteil des Managements: Wer eine Organisation steuert, muss zugleich Menschen führen und die Organisation als Ganzes gestalten.",
+            "Die Wirksamkeit einer Führungskraft hängt weniger an ihrer Persönlichkeit als an einer erlernbaren Arbeitsweise. Sie beginnt mit der Frage, was getan werden muss, setzt klare Prioritäten und übernimmt Verantwortung für Entscheidungen und Kommunikation.",
+            "Zur Führungsaufgabe gehören die Gestaltung von Rahmenbedingungen und gute Personalentscheidungen. Diese sind besonders folgenreich, weil sie langfristig wirken und sich schwer korrigieren lassen. Widerstand gegen Führung ist dabei ein erklärbarer Normalfall, den man durch die passende Gestaltung von Autonomie, Status und Sicherheit steuern kann."
+          ],
+          terms: [
+            { t: "Reaktanz", d: "Die psychologische Gegenreaktion, wenn Menschen ihre Handlungsfreiheit bedroht sehen. Beispiel: Eine eng vorgeschriebene Vorgehensweise löst Widerstand aus, auch wenn sie sachlich sinnvoll ist." },
+            { t: "SCARF-Modell", d: "Fünf soziale Auslöser, die Zustimmung oder Abwehr wecken: Status, Vorhersehbarkeit, Autonomie, Zugehörigkeit und Fairness. Wer diese beachtet, senkt den Widerstand gegen Entscheidungen." },
+            { t: "Psychologische Sicherheit", d: "Ein Klima, in dem Fehler und Unsicherheiten ohne persönliches Risiko angesprochen werden können. Beispiel: In einer kurzen Nachbesprechung traut sich jeder, einen Einwand zu nennen." },
+            { t: "Witwenmacher", d: "Eine Position, auf der selbst zuvor erfolgreiche Personen wiederholt scheitern. Ein Hinweis darauf, dass das Problem in der Stelle liegt, nicht in den Personen." }
+          ]
+        },
+        questions: [
+          {
+            id: "q1",
+            text: "Seit den 1980er Jahren stellt die populäre Literatur „Manager“ (Verwalter) und „Leader“ (Visionäre) einander gegenüber. Wie verhalten sich die beiden Konstrukte tatsächlich zueinander?",
+            options: [
+              "Leadership ist die höhere, eigenständige Disziplin, Management ihr operativer Unterbau.",
+              "Es sind zwei getrennte Berufe mit unterschiedlichen Persönlichkeitstypen.",
+              "Leadership umfasst Management.",
+              "Management umfasst Leadership; Führung ist ein integraler Bestandteil, kein eigenes Feld daneben."
+            ],
+            correct: 3,
+            why: "Management schließt Führung von Beginn an ein: sachliche Steuerung und Menschenführung zugleich. Malik fasst Management als „Transformieren von Ressourcen in Ergebnisse“. Die verbreitete Trennung entstand ab den 1980er Jahren vor allem als Verkaufsargument von Beratung und Weiterbildung."
+          },
+          {
+            id: "q2",
+            text: "Weltweit wurden tausende hochwirksame Spitzenkräfte untersucht. Was hatten sie alle gemeinsam?",
+            options: [
+              "ausgeprägtes Charisma und rhetorisches Talent",
+              "einen einheitlichen, kontrolliert-autoritären Stil",
+              "dieselbe Ausgangsfrage „Was muss getan werden?“ statt „Was will ich erreichen?“",
+              "die Fähigkeit, viele Aufgaben gleichzeitig zu verfolgen"
+            ],
+            correct: 2,
+            why: "Ihre Persönlichkeiten reichten von extrovertiert bis verschlossen. Drucker zeigte, dass Wirksamkeit an erlernbaren Prinzipien hängt, nicht an Eigenschaften. Dazu passt seine Beobachtung, dass erfolgreiche Führungskräfte selten mehr als zwei Aufgaben zugleich verfolgen."
+          },
+          {
+            id: "q3",
+            text: "Zwei nacheinander eingesetzte, zuvor erfolgreiche Personen scheitern an derselben Position. Was würden Sie der verantwortlichen Führungskraft empfehlen?",
+            options: [
+              "über Headhunter einen externen Spitzenkandidaten suchen",
+              "die Stelle abschaffen",
+              "die Auswahlkriterien verschärfen",
+              "der zweiten Person mehr Einarbeitungszeit geben"
+            ],
+            correct: 1,
+            why: "Drucker nennt eine solche Position einen „Witwenmacher“: einen Posten, auf dem selbst die Besten regelmäßig scheitern. Scheitert jemand, liegt der Fehler bei der Führungskraft, die ihn eingesetzt hat. Personalentscheidungen zählen zu den folgenreichsten und am schwersten korrigierbaren Entscheidungen einer Organisation."
+          },
+          {
+            id: "q4",
+            text: "In Ausbildung und Praxis kreist vieles um den „richtigen“ Führungsstil. Warum greift diese Fokussierung zu kurz?",
+            options: [
+              "weil es genau einen überlegenen Stil gibt, den man nur erlernen muss",
+              "weil Wirksamkeit an erlernbaren Prinzipien und an der Passung zur Aufgabe hängt, während erfolgreiche Führungskräfte praktisch alle Persönlichkeits- und Stiltypen abdecken",
+              "weil der Führungsstil ausschließlich angeboren ist",
+              "weil Mitarbeitende auf Führung ohnehin kaum reagieren"
+            ],
+            correct: 1,
+            why: "Untersuchungen hochwirksamer Führungskräfte zeigen jede erdenkliche Ausprägung, von umgänglich bis kontrollierend. Was trägt, sind Fragen wie „Was muss getan werden?“, klare Prioritäten und ein autonomieunterstützendes Verhalten innerhalb eines definierten Rahmens. Eine Meta-Analyse über 83 Stichproben bestätigt, dass stark kontrollierende Ansätze keine vergleichbare Wirkung erzielen."
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "Strategie, Innovation und Geschäftsmodelle",
+        lesson: {
+          eyebrow: "Block 2",
+          heading: "Strategie, Innovation und Geschäftsmodelle",
+          paras: [
+            "Für Strategie gibt es zwei Denktraditionen. Der klassische Ansatz plant in festen Schritten von der Analyse bis zur Umsetzung. Der kybernetisch-systemische Ansatz begreift das Unternehmen als komplexes System und Strategie als Steuerung unter dauerhafter Ungewissheit. Beide lösen unterschiedliche Aufgaben.",
+            "Innovation wird vom Markt her bestimmt. Eine Idee oder ein Prototyp ist noch keine Innovation. Erst die realisierte, am Markt bestehende Neuerung zählt. Der aufwändige Teil beginnt nach der Idee, denn jeder Schritt bis zur Marktreife kostet ein Vielfaches des vorherigen.",
+            "Ein Geschäftsmodell beschreibt, wie ein Unternehmen Wert schafft und diesen in Erlöse überführt. Es ergänzt die Strategie, ersetzt sie aber nicht. Unternehmen bewegen sich zwischen der Optimierung des Kerngeschäfts und der Erkundung neuer Felder, zunehmend über digitale Plattformen und datenbasierte Dienste."
+          ],
+          terms: [
+            { t: "Erforderliche Varietät (Ashby)", d: "Ein Grundgesetz der Kybernetik: Nur Vielfalt kann Vielfalt bewältigen. Wer ein komplexes System steuern will, braucht ein ähnlich vielfältiges Steuerungssystem. Beispiel: Ein starres Regelwerk scheitert an einem sich schnell verändernden Markt." },
+            { t: "Exploitation und Exploration", d: "Exploitation verbessert das bestehende Geschäft. Exploration erschließt neue Märkte und Modelle. Beispiel: Ein Hersteller optimiert seine Fertigung und baut zugleich einen digitalen Servicezweig auf." },
+            { t: "Ambidextrie", d: "Die Fähigkeit einer Organisation, beides gleichzeitig zu leisten: das Kerngeschäft effizient betreiben und sich zugleich erneuern." },
+            { t: "Business Model Canvas", d: "Ein einseitiges Schema, das Kunden, Wertangebot, Ressourcen, Partner und Erlöse eines Geschäftsmodells auf einen Blick sichtbar macht." }
+          ]
+        },
+        questions: [
+          {
+            id: "q5",
+            text: "Das Gesetz der erforderlichen Varietät lautet: „Nur Varietät kann Varietät absorbieren.“ Welche Konsequenz folgt für die Führung komplexer Unternehmen?",
+            options: [
+              "Komplexität lässt sich durch genügend Analyse restlos auflösen.",
+              "Das Steuerungssystem braucht mindestens so viel Eigenkomplexität wie das gesteuerte System.",
+              "Je einfacher die Steuerungsregeln, desto besser die Kontrolle.",
+              "Detaillierte Fünfjahrespläne schaffen die nötige Sicherheit."
+            ],
+            correct: 1,
+            why: "Unternehmen sind Systeme mit astronomisch vielen möglichen Zuständen. Deshalb wird Strategie zu einem Navigationsproblem unter Ungewissheit, bei dem reine Planungslogik an Grenzen stößt. Das Prinzip geht auf W. Ross Ashby zurück und bildet den Kern des kybernetischen Managementverständnisses."
+          },
+          {
+            id: "q6",
+            text: "Was ist im Innovationsprozess am stärksten überschätzt?",
+            options: [
+              "die Umsetzungskraft",
+              "die Vermarktung",
+              "Kreativität und die schiere Zahl der Ideen",
+              "die Serienreife"
+            ],
+            correct: 2,
+            why: "Selbst wenig kreative Unternehmen haben mehr Ideen, als sie je realisieren. Malik und Drucker zeigen: Jeder Schritt nach der Idee kostet grob das Zehnfache des vorherigen. Innovation ist die realisierte Idee, gemessen am Markterfolg, nicht die Idee selbst."
+          },
+          {
+            id: "q7",
+            text: "Welche Aussage über Exploitation (Optimierung des Kerngeschäfts) trifft zu?",
+            options: [
+              "Sie ist eine defensive, ressourcenarme Restaufgabe.",
+              "Sie ist eine aktive, ressourcenintensive Führungsaufgabe, die parallel zur Exploration bestehen muss.",
+              "Sie wird über kurz oder lang von der Exploration abgelöst.",
+              "Ein Unternehmen sollte sich klar für eine der beiden Richtungen entscheiden."
+            ],
+            correct: 1,
+            why: "Das Kerngeschäft zu schärfen verlangt Führung und Ressourcen. Das gleichzeitige Betreiben von Optimierung und Erneuerung beschreibt die Managementliteratur als ambidextre Organisation: Stabilität wahren und sich zugleich neu erfinden."
+          },
+          {
+            id: "q8",
+            text: "Warum gilt strategische Planung als sequenzieller Fünf-Schritte-Prozess unter dynamischen Bedingungen als begrenzt?",
+            options: [
+              "weil sie zu wenige Analysewerkzeuge kennt",
+              "weil sie implizit annimmt, die Zukunft sei hinreichend vorhersehbar",
+              "weil sie Kreativität überbetont",
+              "weil sie zu kurze Planungshorizonte ansetzt"
+            ],
+            correct: 1,
+            why: "Mintzberg zeigte, dass die realisierte Strategie oft erheblich von der geplanten abweicht, geformt durch ungeplante Reaktionen auf die Umwelt. Planungshorizonte über drei Jahre werden mangels verlässlicher Daten fragwürdig. Das ist der Kern des Planungsparadoxes."
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: "Unternehmerische Primärfunktionen",
+        lesson: {
+          eyebrow: "Block 3",
+          heading: "Unternehmerische Primärfunktionen",
+          paras: [
+            "Ein Unternehmen ist ein offenes System, das Ressourcen in Leistungen mit höherem Wert überführt. Die Wertschöpfungskette nach Porter ordnet die Aktivitäten in primäre und unterstützende Bereiche. Entscheidend sind ihre Verknüpfungen, denn ein Vorteil entsteht aus dem Zusammenspiel, nicht aus einer einzelnen Stärke.",
+            "Die Primärfunktionen greifen ineinander. Beschaffung sichert Material und bindet einen großen Teil der Kosten. Produktion und Operations überführen Input in Output, gleich ob als Produkt oder als Dienstleistung. Marketing, Vertrieb und Service schaffen und erhalten Kunden.",
+            "Weil jede Funktion Vorlieferant und Abnehmer anderer Funktionen ist, wirken Entscheidungen über Bereichsgrenzen hinweg. Eine isolierte Optimierung kann an anderer Stelle mehr Kosten verursachen, als sie einspart. Deshalb braucht Führung eine unternehmensweite statt einer rein funktionsbezogenen Sicht."
+          ],
+          terms: [
+            { t: "Wertschöpfungskette", d: "Die Abfolge der Aktivitäten, mit denen ein Unternehmen Leistungen erstellt, verkauft und betreut. Porter unterscheidet primäre Aktivitäten wie Produktion und Vertrieb von unterstützenden wie Personal und Beschaffung." },
+            { t: "Total Cost of Ownership", d: "Die Gesamtkosten einer Beschaffung über den Einstandspreis hinaus, also auch Kosten für Prüfung, Transport, Lagerung und Reklamation. Beispiel: Ein billiges Bauteil wird teuer, wenn es häufig reklamiert wird." },
+            { t: "Operations", d: "Die Funktion, die Input in Output transformiert. Sie gilt branchenübergreifend, für die Fertigung eines Bauteils ebenso wie für eine Beratungs- oder Behandlungsleistung." },
+            { t: "Zielkonflikt", d: "Eine Spannung, wenn zwei Funktionen an unterschiedlichen Kennzahlen gemessen werden. Beispiel: Der Vertrieb will schnell abschließen, der Service braucht realistische Zusagen, um spätere Reklamationen zu vermeiden." }
+          ]
+        },
+        questions: [
+          {
+            id: "q9",
+            text: "In Porters Wertschöpfungskette: Woher stammt ein Wettbewerbsvorteil in erster Linie?",
+            options: [
+              "aus der einzelnen stärksten Aktivität",
+              "aus den Verknüpfungen zwischen den Aktivitäten; die Marge ist ein Ergebnis des Gesamtsystems",
+              "aus dem niedrigsten Faktorpreis",
+              "aus dem größten Marktanteil"
+            ],
+            correct: 1,
+            why: "Porter zeigt, dass Vorteile aus dem Zusammenspiel der Aktivitäten entstehen. Eine Kostensenkung in einer Aktivität lohnt nur, wenn sie an anderer Stelle nicht mehr Wert vernichtet, als sie einspart. Die Marge ist die Differenz zwischen dem Gesamtwert und den Gesamtkosten aller Aktivitäten."
+          },
+          {
+            id: "q10",
+            text: "Für wen gilt die Produktions- oder Operationslogik (Kapazitätsplanung, Prozessgestaltung, Qualitätssicherung)?",
+            options: [
+              "nur für Fertigungsbetriebe mit physischen Produkten",
+              "branchenübergreifend, auch für Beratung, Software oder medizinische Leistungen",
+              "nur für Betriebe mit Lagerhaltung",
+              "nur bei Produktion auf Lager"
+            ],
+            correct: 1,
+            why: "Operations ist die Transformation von Input in Output. Die Grundprobleme von Kapazität, Prozess und Qualität stellen sich bei einer Dienstleistung ebenso wie bei einem Bauteil. Der Output ist einmal ein Produkt, einmal eine erbrachte Leistung."
+          },
+          {
+            id: "q11",
+            text: "Die Logistik senkt die Lagerbestände und spart Kapitalbindung. Wie ist das aus Gesamtunternehmenssicht zu bewerten?",
+            options: [
+              "eindeutig positiv, da Kosten sinken",
+              "irrelevant für die übrigen Funktionen",
+              "möglicherweise ein Verlustgeschäft, sobald Folgekosten in Service, Vertrieb und Marketing mitgerechnet werden",
+              "allein eine Frage der Logistikeffizienz"
+            ],
+            correct: 2,
+            why: "Geringere Bestände erhöhen die Gefahr von Lieferverzögerungen. Diese binden Servicekapazität und können Kunden kosten, die dann teuer über Marketing neu gewonnen werden müssen. Eine isoliert sinnvolle Einsparung kann auf Gesamtunternehmensebene ein Verlustgeschäft sein. Nötig ist eine unternehmensweite Kostenbetrachtung."
+          },
+          {
+            id: "q12",
+            text: "Ein Lieferant bietet den niedrigsten Einstandspreis. Warum ist die Vergabe an ihn aus Gesamtunternehmenssicht oft suboptimal?",
+            options: [
+              "weil günstige Lieferanten immer schlechtere Qualität liefern",
+              "weil der Einstandspreis nur einen Teil der Total Cost of Ownership abbildet; Kosten für Prüfung, Transport und Reklamation können den Vorteil übersteigen",
+              "weil der Einkauf eine administrative Nebenfunktion ist",
+              "weil ein einzelner Lieferant grundsätzlich unzulässig ist"
+            ],
+            correct: 1,
+            why: "Über den Einstandspreis hinaus entstehen Kosten für Prüfung, Transport, Lagerung und Reklamation. Der Einkauf steuert in vielen Unternehmen 40 bis 70 Prozent der Gesamtkosten und hat damit ein außergewöhnliches Hebelpotenzial auf das Betriebsergebnis."
+          }
+        ]
+      }
+    ]
+  };
+
+  // ---- Steps aufbauen ----
+  var steps = [];
+  steps.push({ type: "intro" });
+  DATA.blocks.forEach(function(b){
+    steps.push({ type: "lesson", block: b });
+    b.questions.forEach(function(q){ steps.push({ type: "question", block: b, q: q }); });
+  });
+  steps.push({ type: "result" });
+
+  var TOTAL_Q = 12;
+  var STORE_KEY = "bme_einstiegsquiz_v1";
+
+  var state = { step: 0, answers: {} };
+
+  function save(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e){}
+  }
+  function load(){
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if(raw){
+        var p = JSON.parse(raw);
+        if(p && typeof p.step === "number" && p.answers){
+          state.step = Math.min(Math.max(p.step,0), steps.length-1);
+          state.answers = p.answers;
+        }
+      }
+    } catch(e){}
+  }
+
+  function scoreCount(){
+    var s = 0;
+    DATA.blocks.forEach(function(b){
+      b.questions.forEach(function(q){
+        if(state.answers[q.id] === q.correct) s++;
+      });
+    });
+    return s;
+  }
+  function answeredCount(){
+    return Object.keys(state.answers).length;
+  }
+
+  var app, bar, plabel, pscore;
+
+  function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+  function letter(i){ return ["A","B","C","D","E"][i] || "?"; }
+
+  function render(){
+    var st = steps[state.step];
+    var pct = steps.length > 1 ? (state.step/(steps.length-1))*100 : 0;
+    bar.style.width = pct.toFixed(1) + "%";
+
+    if(st.type === "intro"){
+      plabel.textContent = "Start";
+      pscore.textContent = "";
+      renderIntro();
+    } else if(st.type === "lesson"){
+      plabel.textContent = "Block " + st.block.id + " von 3 · Lernabschnitt";
+      pscore.textContent = "";
+      renderLesson(st.block);
+    } else if(st.type === "question"){
+      var qnum = questionNumber(st.q.id);
+      plabel.textContent = "Frage " + qnum + " von " + TOTAL_Q;
+      pscore.textContent = "Punkte: " + scoreCount() + "/" + TOTAL_Q;
+      renderQuestion(st.block, st.q, qnum);
+    } else {
+      plabel.textContent = "Abschluss";
+      pscore.textContent = "Punkte: " + scoreCount() + "/" + TOTAL_Q;
+      renderResult();
+    }
+    window.scrollTo(0,0);
+    save();
+  }
+
+  function questionNumber(id){
+    var n = 0, found = 0;
+    DATA.blocks.forEach(function(b){
+      b.questions.forEach(function(q){ n++; if(q.id === id) found = n; });
+    });
+    return found;
+  }
+
+  function navHtml(backLabel, nextLabel, nextDisabled){
+    var back = state.step > 0
+      ? '<button class="btn ghost" id="back">' + backLabel + '</button>'
+      : '<span></span>';
+    var next = '<button class="btn primary" id="next"' + (nextDisabled ? " disabled" : "") + '>' + nextLabel + '</button>';
+    return '<div class="nav">' + back + next + '</div>';
+  }
+
+  function renderIntro(){
+    var html = '<div class="card">' +
+      '<div class="eyebrow">Business Management Master Class · Säule I</div>' +
+      '<h2 class="title">Business Management Excellence — Einstiegsquiz</h2>' +
+      '<p class="lead">Dieses Lernmodul führt in drei Blöcken durch zentrale Themen der Säule I. Jeder Block beginnt mit einem kurzen Lernabschnitt und schließt mit Kontrollfragen. Nach jeder Antwort erhalten Sie eine Rückmeldung mit Begründung.</p>' +
+      '<ul class="blocklist">' +
+        '<li><span class="num">1</span><span><strong>Management und Leadership</strong> — vier Fragen</span></li>' +
+        '<li><span class="num">2</span><span><strong>Strategie, Innovation und Geschäftsmodelle</strong> — vier Fragen</span></li>' +
+        '<li><span class="num">3</span><span><strong>Unternehmerische Primärfunktionen</strong> — vier Fragen</span></li>' +
+      '</ul>' +
+      '<p class="muted" style="margin-top:16px">Der Fortschritt wird auf diesem Gerät gespeichert. Über „Zurücksetzen“ oben starten Sie jederzeit neu.</p>' +
+      navHtml("Zurück", "Quiz starten", false) +
+      '</div>';
+    app.innerHTML = html;
+    bindNav();
+  }
+
+  function renderLesson(block){
+    var l = block.lesson;
+    var paras = l.paras.map(function(p){ return '<p>' + esc(p) + '</p>'; }).join("");
+    var terms = l.terms.map(function(tm){
+      return '<details><summary>' + esc(tm.t) + '</summary><div class="body">' + esc(tm.d) + '</div></details>';
+    }).join("");
+    var html = '<div class="card">' +
+      '<div class="eyebrow">' + esc(l.eyebrow) + ' · Lernabschnitt</div>' +
+      '<h2 class="title">' + esc(l.heading) + '</h2>' +
+      paras +
+      '<p class="muted" style="margin-bottom:6px">Begriffe zum Aufklappen:</p>' +
+      terms +
+      navHtml("Zurück", "Zu den Fragen", false) +
+      '</div>';
+    app.innerHTML = html;
+    bindNav();
+  }
+
+  function renderQuestion(block, q, qnum){
+    var chosen = state.answers.hasOwnProperty(q.id) ? state.answers[q.id] : null;
+    var answered = chosen !== null;
+    var optsHtml = q.options.map(function(opt, i){
+      var cls = "opt";
+      if(answered){
+        cls += " locked";
+        if(i === q.correct) cls += " correct";
+        else if(i === chosen) cls += " wrong";
+        else cls += " dim";
+      }
+      return '<li class="' + cls + '" data-i="' + i + '">' +
+        '<span class="mark">' + letter(i) + '</span>' +
+        '<span class="otext">' + esc(opt) + '</span></li>';
+    }).join("");
+
+    var fb = "";
+    if(answered){
+      var ok = chosen === q.correct;
+      fb = '<div class="feedback show ' + (ok ? "ok" : "no") + '">' +
+        '<strong>' + (ok ? "Richtig." : "Nicht ganz. Richtig ist " + letter(q.correct) + ".") + '</strong> ' +
+        esc(q.why) + '</div>';
+    }
+
+    var isLast = state.step === steps.length - 2;
+    var nextLabel = isLast ? "Zur Auswertung" : "Weiter";
+
+    var html = '<div class="card">' +
+      '<div class="eyebrow">Block ' + block.id + " · " + esc(block.title) + '</div>' +
+      '<h3 class="qtitle">Frage ' + qnum + '. ' + esc(q.text) + '</h3>' +
+      '<ul class="opts" id="opts">' + optsHtml + '</ul>' +
+      fb +
+      navHtml("Zurück", nextLabel, !answered) +
+      '</div>';
+    app.innerHTML = html;
+
+    if(!answered){
+      var list = document.getElementById("opts");
+      var items = list.getElementsByClassName("opt");
+      Array.prototype.forEach.call(items, function(el){
+        el.addEventListener("click", function(){
+          var i = parseInt(el.getAttribute("data-i"), 10);
+          state.answers[q.id] = i;
+          save();
+          render();
+        });
+      });
+    }
+    bindNav();
+  }
+
+  function renderResult(){
+    var sc = scoreCount();
+    var pctv = Math.round((sc/TOTAL_Q)*100);
+    var verdict;
+    if(sc >= 10) verdict = "Ein sehr solides Fundament. Die Feinheiten der Säule I vertiefen den Rest.";
+    else if(sc >= 7) verdict = "Eine gute Ausgangsbasis mit klaren Ansatzpunkten zum Weiterlernen.";
+    else if(sc >= 4) verdict = "Ein brauchbarer Einstieg. Der Lehrgang schließt die sichtbaren Lücken systematisch.";
+    else verdict = "Viel Neues wartet. Genau dafür ist der Lehrgang gedacht.";
+
+    var points = [
+      "Management schließt Führung ein; Wirksamkeit beruht auf erlernbaren Prinzipien, nicht auf Persönlichkeit.",
+      "Strategie ist unter Ungewissheit ein Navigationsproblem; Innovation zählt erst als realisierte, am Markt bestehende Neuerung.",
+      "Die Primärfunktionen bilden ein System; eine isolierte Optimierung kann das Gesamtergebnis verschlechtern."
+    ];
+    var pl = points.map(function(p){ return '<li>' + esc(p) + '</li>'; }).join("");
+
+    var html = '<div class="card">' +
+      '<div class="eyebrow">Abschluss</div>' +
+      '<h2 class="title">Ihr Ergebnis</h2>' +
+      '<div class="score-big">' + sc + ' / ' + TOTAL_Q + '</div>' +
+      '<div class="score-sub">' + pctv + ' Prozent · ' + esc(verdict) + '</div>' +
+      '<p class="muted" style="margin-bottom:4px">Die drei Kernaussagen:</p>' +
+      '<ul class="keypoints">' + pl + '</ul>' +
+      '<div class="nav">' +
+        '<button class="btn ghost" id="back">Zurück</button>' +
+        '<button class="btn primary" id="restart">Von vorne beginnen</button>' +
+      '</div>' +
+      '</div>';
+    app.innerHTML = html;
+
+    var rb = document.getElementById("restart");
+    if(rb) rb.addEventListener("click", resetAll);
+    bindNav();
+  }
+
+  function bindNav(){
+    var back = document.getElementById("back");
+    var next = document.getElementById("next");
+    if(back) back.addEventListener("click", function(){
+      if(state.step > 0){ state.step--; render(); }
+    });
+    if(next) next.addEventListener("click", function(){
+      if(state.step < steps.length - 1){ state.step++; render(); }
+    });
+  }
+
+  function resetAll(){
+    state.step = 0;
+    state.answers = {};
+    save();
+    render();
+  }
+
+  function init(){
+    app = document.getElementById("app");
+    bar = document.getElementById("bar");
+    plabel = document.getElementById("plabel");
+    pscore = document.getElementById("pscore");
+    document.getElementById("resetTop").addEventListener("click", resetAll);
+    document.getElementById("resetBot").addEventListener("click", resetAll);
+    load();
+    render();
+  }
+
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+
+  // Für Tests
+  window.__BME__ = { DATA: DATA, steps: steps, TOTAL_Q: TOTAL_Q };
+})();
+</script>
+</body>
+</html>
